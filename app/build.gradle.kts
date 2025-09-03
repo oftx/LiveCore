@@ -59,17 +59,13 @@ dependencies {
     // DataStore for modern data persistence
     implementation(libs.androidx.datastore.preferences)
 
-    // CameraX for camera operations
-    val cameraxVersion = "1.4.2"
-    implementation("androidx.camera:camera-core:${cameraxVersion}")
-    implementation("androidx.camera:camera-camera2:${cameraxVersion}")
-    implementation("androidx.camera:camera-lifecycle:${cameraxVersion}")
-    implementation("androidx.camera:camera-view:${cameraxVersion}")
+    // CameraX for PreviewView widget
+    implementation("androidx.camera:camera-view:1.4.2")
 
-    // RTMP Streaming Library (PedroSG94's library is a good example)
-    implementation("com.github.pedroSG94:rtmp-rtsp-stream-client-java:2.1.9")
-    // This library requires commons-io
-    implementation("commons-io:commons-io:2.8.0")
+    // RootEncoder for RTMP Streaming - MODIFIED: Hardcoded versions
+    implementation("com.github.pedroSG94.RootEncoder:library:2.6.4")
+    implementation("com.github.pedroSG94.RootEncoder:encoder:2.6.4")
+    implementation("com.github.pedroSG94.RootEncoder:rtmp:2.6.4")
 
     // Testing
     testImplementation(libs.junit)
