@@ -7,6 +7,7 @@ import android.content.res.Configuration
 import android.os.Bundle
 import android.util.Log
 import android.util.TypedValue
+import android.view.SurfaceHolder
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -21,27 +22,23 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.R as MaterialR
 import github.oftx.livecore.R
 import github.oftx.livecore.databinding.ActivityMainBinding
-import github.oftx.livecore.streaming.CameraManager
 import github.oftx.livecore.streaming.abstraction.ConnectionState
 import github.oftx.livecore.ui.settings.SettingsActivity
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
 
     private lateinit var binding: ActivityMainBinding
     private val viewModel: MainViewModel by viewModels()
-    private var cameraManager: CameraManager? = null
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
         if (permissions[Manifest.permission.CAMERA] != true ||
             permissions[Manifest.permission.RECORD_AUDIO] != true) {
-            Toast.makeText(this, "Camera and Microphone permissions are required to stream.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "需要相机和麦克风权限", Toast.LENGTH_SHORT).show()
         } else {
-            initializeCamera()
+            viewModel.startPreview()
         }
     }
 
@@ -52,11 +49,68 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        viewModel.setupStreamer(binding.openGlView)
+        binding.openGlView.holder.addCallback(this)
+
         setupStatusBar()
         handleWindowInsets()
         requestPermissions()
         setupClickListeners()
         observeUiState()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!hasPermissions()) {
+            requestPermissions()
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (isFinishing) {
+            viewModel.stopPreview()
+        }
+    }
+
+    // --- SurfaceHolder.Callback Implementation ---
+
+    override fun surfaceCreated(holder: SurfaceHolder) {
+        Log.d("MainActivity", "Surface created")
+        if (hasPermissions()) {
+            viewModel.startPreview()
+        }
+    }
+
+    override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
+        // MODIFIED: Directly call the method on the OpenGlView instance
+        binding.openGlView.setPreviewResolution(width, height)
+    }
+
+    override fun surfaceDestroyed(holder: SurfaceHolder) {
+        Log.d("MainActivity", "Surface destroyed")
+        viewModel.stopPreview()
+    }
+
+    // --- End of SurfaceHolder.Callback Implementation ---
+
+    private fun hasPermissions(): Boolean {
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED &&
+                ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun requestPermissions() {
+        val permissionsToRequest = mutableListOf<String>()
+        if (!hasPermissions()) {
+            permissionsToRequest.add(Manifest.permission.CAMERA)
+            permissionsToRequest.add(Manifest.permission.RECORD_AUDIO)
+        }
+
+        if (permissionsToRequest.isNotEmpty()) {
+            permissionLauncher.launch(permissionsToRequest.toTypedArray())
+        } else {
+            // The preview process will be initiated by the surfaceCreated callback.
+        }
     }
 
     private fun setupStatusBar() {
@@ -75,35 +129,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        cameraManager?.shutdown()
-    }
-
-    private fun requestPermissions() {
-        val permissionsToRequest = mutableListOf<String>()
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            permissionsToRequest.add(Manifest.permission.CAMERA)
-        }
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            permissionsToRequest.add(Manifest.permission.RECORD_AUDIO)
-        }
-        if (permissionsToRequest.isNotEmpty()) {
-            permissionLauncher.launch(permissionsToRequest.toTypedArray())
-        } else {
-            initializeCamera()
-        }
-    }
-
-    private fun initializeCamera() {
-        if (cameraManager == null) {
-            cameraManager = CameraManager(this, binding.previewView, this)
-            // MODIFIED: Connect CameraManager output to ViewModel input
-            cameraManager?.onFrameAvailable = viewModel::onNewVideoFrame
-        }
-        cameraManager?.startCamera(viewModel.uiState.value.selectedCamera.lensFacing)
-    }
-
     private fun setupClickListeners() {
         binding.buttonStreamControl.setOnClickListener {
             viewModel.toggleStreaming()
@@ -118,12 +143,8 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, SettingsActivity::class.java)
             startActivity(intent)
         }
-        binding.groupCameraSelection.addOnButtonCheckedListener { _, checkedId, isChecked ->
-            if (!isChecked) return@addOnButtonCheckedListener
-            when (checkedId) {
-                R.id.button_camera_front -> viewModel.selectCamera(CameraSelection.FRONT)
-                R.id.button_camera_wide, R.id.button_camera_tele -> viewModel.selectCamera(CameraSelection.BACK)
-            }
+        binding.groupCameraSelection.addOnButtonCheckedListener { _, _, _ ->
+            viewModel.switchCamera()
         }
     }
 
@@ -132,17 +153,6 @@ class MainActivity : AppCompatActivity() {
             viewModel.uiState.collect { state ->
                 updateStreamControlButton(state.connectionState)
                 updateCommonUi(state)
-            }
-        }
-        lifecycleScope.launch {
-            viewModel.uiState.map { it.selectedCamera }.distinctUntilChanged().collect { selection ->
-                Log.d("MainActivity", "Camera selection changed to: ${selection.name}")
-                cameraManager?.startCamera(selection.lensFacing)
-            }
-        }
-        lifecycleScope.launch {
-            viewModel.uiState.map { it.isFlashOn }.distinctUntilChanged().collect { isFlashOn ->
-                cameraManager?.toggleFlash(isFlashOn)
             }
         }
     }
@@ -154,24 +164,25 @@ class MainActivity : AppCompatActivity() {
         binding.textStatusSecondary.text = state.secondaryStatusText
     }
 
-    // MODIFIED: Updated to handle the new ConnectionState enum for more detailed UI feedback
     private fun updateStreamControlButton(state: ConnectionState) {
-        when (state) {
-            ConnectionState.IDLE, ConnectionState.DISCONNECTED, ConnectionState.FAILED -> {
-                binding.buttonStreamControl.text = "Start Streaming"
-                binding.buttonStreamControl.setIconResource(android.R.drawable.ic_media_play)
-                binding.buttonStreamControl.setBackgroundColor(resolveAttributeColor(MaterialR.attr.colorPrimary))
-            }
-            ConnectionState.CONNECTING -> {
-                binding.buttonStreamControl.text = "Connecting..."
-                binding.buttonStreamControl.icon = null // Hide icon while connecting
-                binding.buttonStreamControl.setBackgroundColor(resolveAttributeColor(MaterialR.attr.colorSecondary))
-            }
-            ConnectionState.CONNECTED -> {
-                binding.buttonStreamControl.text = "Stop Streaming"
-                binding.buttonStreamControl.setIconResource(android.R.drawable.ic_media_pause)
-                binding.buttonStreamControl.setBackgroundColor(resolveAttributeColor(MaterialR.attr.colorError))
-            }
+        val isStreaming = state == ConnectionState.CONNECTED
+        val isConnecting = state == ConnectionState.CONNECTING
+
+        binding.buttonStreamControl.text = when {
+            isStreaming -> "Stop Streaming"
+            isConnecting -> "Connecting..."
+            else -> "Start Streaming"
+        }
+
+        if (isStreaming) {
+            binding.buttonStreamControl.setIconResource(android.R.drawable.ic_media_pause)
+            binding.buttonStreamControl.setBackgroundColor(resolveAttributeColor(MaterialR.attr.colorError))
+        } else if (isConnecting) {
+            binding.buttonStreamControl.icon = null
+            binding.buttonStreamControl.setBackgroundColor(resolveAttributeColor(MaterialR.attr.colorSecondary))
+        } else {
+            binding.buttonStreamControl.setIconResource(android.R.drawable.ic_media_play)
+            binding.buttonStreamControl.setBackgroundColor(resolveAttributeColor(MaterialR.attr.colorPrimary))
         }
     }
 

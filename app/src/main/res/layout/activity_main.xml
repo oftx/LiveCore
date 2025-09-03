@@ -77,9 +77,9 @@
 
     </com.google.android.material.appbar.MaterialToolbar>
 
-    <!-- 摄像头预览视图 -->
-    <androidx.camera.view.PreviewView
-        android:id="@+id/preview_view"
+    <!-- 摄像头预览视图 (MODIFIED TO OpenGlView) -->
+    <com.pedro.library.view.OpenGlView
+        android:id="@+id/open_gl_view"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_margin="16dp"
@@ -89,16 +89,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toolbar" />
 
-    <TextView
-        android:id="@+id/text_preview_placeholder"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="摄像头直播画面"
-        android:textColor="?android:attr/textColorSecondary"
-        app:layout_constraintBottom_toBottomOf="@id/preview_view"
-        app:layout_constraintEnd_toEndOf="@id/preview_view"
-        app:layout_constraintStart_toStartOf="@id/preview_view"
-        app:layout_constraintTop_toTopOf="@id/preview_view" />
+    <!-- MODIFIED: REMOVED the text_preview_placeholder TextView that was causing the error -->
 
     <com.google.android.material.button.MaterialButtonToggleGroup
         android:id="@+id/group_camera_selection"
@@ -164,7 +155,6 @@
         app:layout_constraintStart_toStartOf="parent"
         tools:text="请先设置目标推流服务器" />
 
-    <!-- MODIFIED: 移除了 paddingTop 和 paddingBottom -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/button_stream_control"
         android:layout_width="0dp"
