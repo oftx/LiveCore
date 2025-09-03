@@ -1,0 +1,831 @@
+.
+├── AndroidManifest.xml
+├── java
+│   └── github
+├── res
+│   ├── drawable
+│   ├── layout
+│   ├── mipmap-anydpi-v26
+│   ├── mipmap-hdpi
+│   ├── mipmap-mdpi
+│   ├── mipmap-xhdpi
+│   ├── mipmap-xxhdpi
+│   ├── mipmap-xxxhdpi
+│   ├── values
+│   ├── values-night
+│   └── xml
+└── t.txt
+
+15 directories, 2 files
+
+=== ./res/drawable/ic_mic_off.xml ===
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="24dp" android:tint="#000000" android:viewportHeight="24" android:viewportWidth="24" android:width="24dp">
+      
+    <path android:fillColor="@android:color/white" android:pathData="M19,11h-1.7c0,0.74 -0.16,1.43 -0.43,2.05l1.23,1.23c0.56,-0.98 0.9,-2.09 0.9,-3.28zM14.98,11.17c0,-0.06 0.02,-0.11 0.02,-0.17L15,5c0,-1.66 -1.34,-3 -3,-3S9,3.34 9,5v0.18l5.98,5.99zM4.27,3L3,4.27l6.01,6.01L9.01,11c0,1.66 1.33,3 2.99,3 0.22,0 0.44,-0.03 0.65,-0.08l1.66,1.66c-0.71,0.33 -1.5,0.52 -2.31,0.52 -2.76,0 -5.3,-2.1 -5.3,-5.1L5,11c0,3.41 2.72,6.23 6,6.72L11,21h2v-3.28c0.91,-0.13 1.77,-0.45 2.54,-0.9L19.73,21 21,19.73 4.27,3z"/>
+    
+</vector>
+
+=== ./res/drawable/bg_preview.xml ===
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/gray_surface" />
+    <corners android:radius="8dp" />
+</shape>
+=== ./res/drawable/ic_launcher_foreground.xml ===
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M31,63.928c0,0 6.4,-11 12.1,-13.1c7.2,-2.6 26,-1.4 26,-1.4l38.1,38.1L107,108.928l-32,-1L31,63.928z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="85.84757"
+                android:endY="92.4963"
+                android:startX="42.9492"
+                android:startY="49.59793"
+                android:type="linear">
+                <item
+                    android:color="#44000000"
+                    android:offset="0.0" />
+                <item
+                    android:color="#00000000"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="nonZero"
+        android:pathData="M65.3,45.828l3.8,-6.6c0.2,-0.4 0.1,-0.9 -0.3,-1.1c-0.4,-0.2 -0.9,-0.1 -1.1,0.3l-3.9,6.7c-6.3,-2.8 -13.4,-2.8 -19.7,0l-3.9,-6.7c-0.2,-0.4 -0.7,-0.5 -1.1,-0.3C38.8,38.328 38.7,38.828 38.9,39.228l3.8,6.6C36.2,49.428 31.7,56.028 31,63.928h46C76.3,56.028 71.8,49.428 65.3,45.828zM43.4,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2c-0.3,-0.7 -0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C45.3,56.528 44.5,57.328 43.4,57.328L43.4,57.328zM64.6,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2s-0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C66.5,56.528 65.6,57.328 64.6,57.328L64.6,57.328z"
+        android:strokeWidth="1"
+        android:strokeColor="#00000000" />
+</vector>
+=== ./res/drawable/ic_flash_off.xml ===
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="24dp" android:tint="#000000" android:viewportHeight="24" android:viewportWidth="24" android:width="24dp">
+      
+    <path android:fillColor="@android:color/white" android:pathData="M18,5l0,-3l-12,0l0,1.17l1.83,1.83z"/>
+      
+    <path android:fillColor="@android:color/white" android:pathData="M16,11l2,-3l0,-1l-8.17,0l6.17,6.17z"/>
+      
+    <path android:fillColor="@android:color/white" android:pathData="M2.81,2.81L1.39,4.22L8,10.83V22h8v-3.17l3.78,3.78l1.41,-1.41L2.81,2.81z"/>
+    
+</vector>
+
+=== ./res/drawable/ic_flash_on.xml ===
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="24dp" android:tint="#000000" android:viewportHeight="24" android:viewportWidth="24" android:width="24dp">
+      
+    <path android:fillColor="@android:color/white" android:pathData="M6,2h12v3h-12z"/>
+      
+    <path android:fillColor="@android:color/white" android:pathData="M6,7v1l2,3v11h8V11l2,-3V7H6zM12,15.5c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5s1.5,0.67 1.5,1.5S12.83,15.5 12,15.5z"/>
+    
+</vector>
+
+=== ./res/drawable/ic_settings.xml ===
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="24dp" android:tint="#000000" android:viewportHeight="24" android:viewportWidth="24" android:width="24dp">
+      
+    <path android:fillColor="@android:color/white" android:pathData="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z"/>
+    
+</vector>
+
+=== ./res/drawable/ic_mic_on.xml ===
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="24dp" android:tint="#000000" android:viewportHeight="24" android:viewportWidth="24" android:width="24dp">
+      
+    <path android:fillColor="@android:color/white" android:pathData="M12,14c1.66,0 2.99,-1.34 2.99,-3L15,5c0,-1.66 -1.34,-3 -3,-3S9,3.34 9,5v6c0,1.66 1.34,3 3,3zM17.3,11c0,3 -2.54,5.1 -5.3,5.1S6.7,14 6.7,11L5,11c0,3.41 2.72,6.23 6,6.72L11,21h2v-3.28c3.28,-0.48 6,-3.3 6,-6.72h-1.7z"/>
+    
+</vector>
+
+=== ./res/drawable/ic_launcher_background.xml ===
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#3DDC84"
+        android:pathData="M0,0h108v108h-108z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M9,0L9,108"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M19,0L19,108"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M29,0L29,108"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M39,0L39,108"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M49,0L49,108"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M59,0L59,108"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M69,0L69,108"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M79,0L79,108"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M89,0L89,108"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M99,0L99,108"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,9L108,9"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,19L108,19"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,29L108,29"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,39L108,39"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,49L108,49"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,59L108,59"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,69L108,69"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,79L108,79"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,89L108,89"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,99L108,99"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M19,29L89,29"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M19,39L89,39"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M19,49L89,49"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M19,59L89,59"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M19,69L89,69"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M19,79L89,79"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M29,19L29,89"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M39,19L39,89"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M49,19L49,89"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M59,19L59,89"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M69,19L69,89"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M79,19L79,89"
+        android:strokeWidth="0.8"
+        android:strokeColor="#33FFFFFF" />
+</vector>
+
+=== ./res/layout/activity_main.xml ===
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.main.MainActivity">
+
+    <!-- 顶部工具栏 -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:title="@string/app_name">
+
+        <!-- 右侧的快捷操作图标 -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/button_flash"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Flashlight"
+                android:src="@drawable/ic_flash_off" />
+
+            <ImageButton
+                android:id="@+id/button_mic"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Mute Microphone"
+                android:src="@drawable/ic_mic_on" />
+
+            <ImageButton
+                android:id="@+id/button_settings"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Settings"
+                android:src="@drawable/ic_settings" />
+        </LinearLayout>
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <!-- 摄像头预览视图 -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/preview_view"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_preview"
+        app:layout_constraintBottom_toTopOf="@id/group_camera_selection"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar" />
+
+    <!-- 预览视图的占位文本 -->
+    <TextView
+        android:id="@+id/text_preview_placeholder"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="摄像头直播画面"
+        android:textColor="@color/gray_text"
+        app:layout_constraintTop_toTopOf="@id/preview_view"
+        app:layout_constraintBottom_toBottomOf="@id/preview_view"
+        app:layout_constraintStart_toStartOf="@id/preview_view"
+        app:layout_constraintEnd_toEndOf="@id/preview_view"/>
+
+    <!-- 摄像头选择按钮组 -->
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/group_camera_selection"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@id/text_status_primary"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <Button
+            android:id="@+id/button_camera_wide"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="广角" />
+
+        <Button
+            android:id="@+id/button_camera_tele"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="长焦" />
+
+        <Button
+            android:id="@+id/button_camera_front"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="前置" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <!-- 主要状态文本 (帧率 | 码率 | 分辨率) -->
+    <TextView
+        android:id="@+id/text_status_primary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="4dp"
+        android:gravity="center"
+        android:textColor="@color/black"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/text_status_secondary"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:text="60FPS | 3200 kbps | 1920x1080" />
+
+    <!-- 次要状态文本 (延迟 | 丢帧 | 直播状态 | 时间) -->
+    <TextView
+        android:id="@+id/text_status_secondary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
+        android:textColor="@color/gray_text"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@id/button_stream_control"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:text="请先设置目标推流服务器" />
+
+    <!-- 开始/停止推流按钮 -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_stream_control"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="32dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:text="Start Streaming"
+        app:icon="@android:drawable/ic_media_play"
+        app:iconGravity="textStart"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+=== ./res/values-night/themes.xml ===
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.LiveCore" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your dark theme here. -->
+        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    </style>
+</resources>
+=== ./res/values/colors.xml ===
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="purple_brand">#FF6200EE</color>
+    <color name="red_stop">#FFC53F3F</color>
+    <color name="green_live">#FF34A853</color>
+    <color name="gray_text">#FF888888</color>
+    <color name="gray_surface">#33AAAAAA</color>
+</resources>
+=== ./res/values/themes.xml ===
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.LiveCore" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
+
+    <style name="Theme.LiveCore" parent="Base.Theme.LiveCore" />
+</resources>
+=== ./res/values/strings.xml ===
+<resources>
+    <string name="app_name">LiveCore</string>
+</resources>
+=== ./res/xml/backup_rules.xml ===
+<?xml version="1.0" encoding="utf-8"?><!--
+   Sample backup rules file; uncomment and customize as necessary.
+   See https://developer.android.com/guide/topics/data/autobackup
+   for details.
+   Note: This file is ignored for devices older than API 31
+   See https://developer.android.com/about/versions/12/backup-restore
+-->
+<full-backup-content>
+    <!--
+   <include domain="sharedpref" path="."/>
+   <exclude domain="sharedpref" path="device.xml"/>
+-->
+</full-backup-content>
+=== ./res/xml/data_extraction_rules.xml ===
+<?xml version="1.0" encoding="utf-8"?><!--
+   Sample data extraction rules file; uncomment and customize as necessary.
+   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   for details.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- TODO: Use <include> and <exclude> to control what is backed up.
+        <include .../>
+        <exclude .../>
+        -->
+    </cloud-backup>
+    <!--
+    <device-transfer>
+        <include .../>
+        <exclude .../>
+    </device-transfer>
+    -->
+</data-extraction-rules>
+=== ./res/mipmap-anydpi-v26/ic_launcher.xml ===
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>
+=== ./res/mipmap-anydpi-v26/ic_launcher_round.xml ===
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>
+=== ./AndroidManifest.xml ===
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-feature android:name="android.hardware.camera.any" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LiveCore">
+        <activity
+            android:name=".ui.main.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
+=== ./java/github/oftx/livecore/ui/main/MainViewModel.kt ===
+package github.oftx.livecore.ui.main
+
+import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+
+// 定义一个数据类来封装整个主界面的所有状态
+data class MainUiState(
+    val isStreaming: Boolean = false,
+    val isMicOn: Boolean = true,
+    val isFlashOn: Boolean = false,
+    val primaryStatusText: String = "预设 60FPS | 3200 kbps | 1920x1080",
+    val secondaryStatusText: String = "请先设置目标推流服务器",
+    val streamTimeInSeconds: Long = 0,
+)
+
+class MainViewModel : ViewModel() {
+    // 使用 MutableStateFlow 来持有和管理UI状态
+    private val _uiState = MutableStateFlow(MainUiState())
+    // 暴露一个不可变的 StateFlow 供UI层观察
+    val uiState = _uiState.asStateFlow()
+
+    // 当用户点击推流控制按钮时调用
+    fun toggleStreaming() {
+        // 更新 isStreaming 状态
+        _uiState.update { currentState ->
+            currentState.copy(isStreaming = !currentState.isStreaming)
+        }
+        // TODO: 在这里添加调用 Streamer 开始/停止推流的真实逻辑
+    }
+
+    // 当用户点击麦克风按钮时调用
+    fun toggleMicrophone() {
+        _uiState.update { currentState ->
+            currentState.copy(isMicOn = !currentState.isMicOn)
+        }
+        // TODO: 在这里添加真实静音的逻辑
+    }
+
+    // 当用户点击闪光灯按钮时调用
+    fun toggleFlash() {
+        _uiState.update { currentState ->
+            currentState.copy(isFlashOn = !currentState.isFlashOn)
+        }
+        // TODO: 在这里添加真实开关闪光灯的逻辑
+    }
+
+    // TODO: 添加一个计时器来更新 streamTimeInSeconds
+}
+=== ./java/github/oftx/livecore/ui/main/MainActivity.kt ===
+package github.oftx.livecore.ui.main
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
+import github.oftx.livecore.R
+import github.oftx.livecore.databinding.ActivityMainBinding
+import kotlinx.coroutines.launch
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private val viewModel: MainViewModel by viewModels()
+
+    // 准备权限请求
+    private val permissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        if (permissions[Manifest.permission.CAMERA] != true ||
+            permissions[Manifest.permission.RECORD_AUDIO] != true) {
+            Toast.makeText(this, "需要相机和麦克风权限才能开始直播", Toast.LENGTH_SHORT).show()
+        } else {
+            // TODO: 权限获取成功，可以开始设置相机
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        // 请求权限
+        requestPermissions()
+
+        // 设置点击事件监听器
+        setupClickListeners()
+
+        // 观察UI状态的变化
+        observeUiState()
+    }
+
+    private fun requestPermissions() {
+        val permissionsToRequest = mutableListOf<String>()
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+            != PackageManager.PERMISSION_GRANTED) {
+            permissionsToRequest.add(Manifest.permission.CAMERA)
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+            != PackageManager.PERMISSION_GRANTED) {
+            permissionsToRequest.add(Manifest.permission.RECORD_AUDIO)
+        }
+
+        if (permissionsToRequest.isNotEmpty()) {
+            permissionLauncher.launch(permissionsToRequest.toTypedArray())
+        } else {
+            // TODO: 权限已获取，可以开始设置相机
+        }
+    }
+
+    private fun setupClickListeners() {
+        binding.buttonStreamControl.setOnClickListener {
+            viewModel.toggleStreaming()
+        }
+        binding.buttonMic.setOnClickListener {
+            viewModel.toggleMicrophone()
+        }
+        binding.buttonFlash.setOnClickListener {
+            viewModel.toggleFlash()
+        }
+        // TODO: 添加设置和摄像头切换按钮的点击事件
+    }
+
+    private fun observeUiState() {
+        lifecycleScope.launch {
+            viewModel.uiState.collect { state ->
+                // 根据是否正在推流来更新推流按钮
+                binding.buttonStreamControl.text = if (state.isStreaming) "Stop Streaming" else "Start Streaming"
+                binding.buttonStreamControl.setIconResource(
+                    if (state.isStreaming) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play
+                )
+                binding.buttonStreamControl.setBackgroundColor(
+                    ContextCompat.getColor(this@MainActivity, if (state.isStreaming) R.color.red_stop else R.color.purple_brand)
+                )
+
+                // 更新麦克风按钮图标
+                binding.buttonMic.setImageResource(
+                    if (state.isMicOn) R.drawable.ic_mic_on else R.drawable.ic_mic_off
+                )
+
+                // 更新闪光灯按钮图标
+                binding.buttonFlash.setImageResource(
+                    if (state.isFlashOn) R.drawable.ic_flash_on else R.drawable.ic_flash_off
+                )
+
+                // 更新状态文本
+                binding.textStatusPrimary.text = state.primaryStatusText
+                binding.textStatusSecondary.text = state.secondaryStatusText
+            }
+        }
+    }
+}
+=== ./java/github/oftx/livecore/streaming/abstraction/Streamer.kt ===
+package github.oftx.livecore.streaming.abstraction
+
+import github.oftx.livecore.model.StreamStats
+import kotlinx.coroutines.flow.StateFlow
+import java.nio.ByteBuffer
+
+/**
+ * 定义推流器行为的接口
+ */
+interface Streamer {
+    /**
+     * 提供当前的连接状态，UI层可以观察这个Flow来更新界面
+     */
+    val connectionState: StateFlow<ConnectionState>
+
+    /**
+     * 获取实时的推流统计信息
+     */
+    fun getStreamStats(): StreamStats
+
+    /**
+     * 配置视频参数
+     */
+    fun configureVideo(width: Int, height: Int, bitrate: Int, rotation: Int)
+
+    /**
+     * 配置音频参数
+     */
+    fun configureAudio(bitrate: Int, sampleRate: Int, isStereo: Boolean)
+
+    /**
+     * (挂起函数) 连接到服务器
+     * @param url 推流地址
+     * @return true 表示连接成功, false 表示失败
+     */
+    suspend fun connect(url: String): Boolean
+
+    /**
+     * 断开连接
+     */
+    fun disconnect()
+
+    /**
+     * 发送已编码的视频数据
+     */
+    fun sendVideo(buffer: ByteBuffer, info: android.media.MediaCodec.BufferInfo)
+
+    /**
+     * 发送已编码的音频数据
+     */
+    fun sendAudio(buffer: ByteBuffer, info: android.media.MediaCodec.BufferInfo)
+}
+
+/**
+ * 定义所有可能的连接状态
+ */
+enum class ConnectionState {
+    IDLE,       // 空闲
+    CONNECTING, // 连接中
+    CONNECTED,  // 已连接 (正在推流)
+    FAILED,     // 连接失败
+    DISCONNECTED// 已断开
+}
+=== ./java/github/oftx/livecore/model/StreamStats.kt ===
+package github.oftx.livecore.model
+
+/**
+ * 封装直播状态的统计数据
+ * @property videoBitrate 视频实时码率 (kbps)
+ * @property audioBitrate 音频实时码率 (kbps)
+ * @property networkLatency 网络延迟或缓冲区大小的度量 (ms)
+ * @property droppedFrames 丢帧数量
+ */
+data class StreamStats(
+    val videoBitrate: Long = 0,
+    val audioBitrate: Long = 0,
+    val networkLatency: Int = 0,
+    val droppedFrames: Int = 0,
+)
+=== ./java/github/oftx/livecore/data/preferences/SettingsRepository.kt ===
+package github.oftx.livecore.data.preferences
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+// 通过委托创建DataStore实例，保证在App中是单例
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "livecore_settings")
+
+class SettingsRepository(context: Context) {
+
+    // 获取 applicationContext 以防止内存泄漏
+    private val appContext = context.applicationContext
+
+    // 定义所有设置项的 Key
+    private object PreferencesKeys {
+        val RTMP_URL = stringPreferencesKey("rtmp_url")
+        // 未来其他设置的Key也在这里定义
+        // val VIDEO_RESOLUTION = stringPreferencesKey("video_resolution")
+        // val VIDEO_BITRATE = intPreferencesKey("video_bitrate")
+    }
+
+    // 提供一个Flow来实时监听RTMP URL的变化
+    val rtmpUrlFlow: Flow<String> = appContext.dataStore.data
+        .map { preferences ->
+            // 读取URL，如果不存在，则提供一个默认值
+            preferences[PreferencesKeys.RTMP_URL] ?: "rtmp://a.rtmp.youtube.com/live2/"
+        }
+
+    // 提供一个挂起函数来更新RTMP URL
+    suspend fun updateRtmpUrl(url: String) {
+        appContext.dataStore.edit { settings ->
+            settings[PreferencesKeys.RTMP_URL] = url
+        }
+    }
+
+    // TODO: 在这里为其他设置项添加读取和更新的方法
+}

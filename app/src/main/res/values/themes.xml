@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.LiveCore" parent="Theme.Material3.DayNight.NoActionBar">
+        <!--
+            动态配色 (Material You) 会自动从用户的壁纸中提取颜色。
+            如果设备不支持，它会回退到默认的 Material 3 颜色。
+            我们不需要在这里定义 colorPrimary 等颜色。
+        -->
+    </style>
+</resources>

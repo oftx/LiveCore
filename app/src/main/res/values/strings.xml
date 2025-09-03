@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">LiveCore</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">推流设置</string>
+    <string name="settings_category_stream">推流设置</string>
+
+    <!-- MODIFIED: New strings for the combined stream URL -->
+    <string name="settings_stream_url_title">串流 URL</string>
+    <string name="settings_stream_url_summary_default">未设置</string>
+    <string name="settings_stream_url_summary_hidden">••••••••••••••••••••••</string>
+    <string name="settings_dialog_show_password">显示</string>
+    <string name="settings_dialog_hide_password">隐藏</string>
+
+</resources>
