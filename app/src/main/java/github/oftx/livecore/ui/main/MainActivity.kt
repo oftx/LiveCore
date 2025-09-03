@@ -26,6 +26,7 @@ import github.oftx.livecore.streaming.abstraction.ConnectionState
 import github.oftx.livecore.ui.settings.SettingsActivity
 import kotlinx.coroutines.launch
 
+// 实现 SurfaceHolder.Callback 来正确管理预览的生命周期
 class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
 
     private lateinit var binding: ActivityMainBinding
@@ -38,6 +39,7 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
             permissions[Manifest.permission.RECORD_AUDIO] != true) {
             Toast.makeText(this, "需要相机和麦克风权限", Toast.LENGTH_SHORT).show()
         } else {
+            // 权限已授予。预览将在 surfaceCreated 回调中自动启动。
             viewModel.startPreview()
         }
     }
@@ -50,6 +52,7 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
         setContentView(binding.root)
 
         viewModel.setupStreamer(binding.openGlView)
+        // 注册回调以监听 Surface 的创建和销毁
         binding.openGlView.holder.addCallback(this)
 
         setupStatusBar()
@@ -61,6 +64,8 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
 
     override fun onResume() {
         super.onResume()
+        // onResume 时不需要启动预览，由 surfaceCreated 负责。
+        // 只需检查权限是否在应用暂停期间被撤销。
         if (!hasPermissions()) {
             requestPermissions()
         }
@@ -68,31 +73,34 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
 
     override fun onPause() {
         super.onPause()
+        // 如果 Activity 正在关闭，则停止预览。
         if (isFinishing) {
             viewModel.stopPreview()
         }
     }
 
-    // --- SurfaceHolder.Callback Implementation ---
+    // --- SurfaceHolder.Callback 实现 ---
 
     override fun surfaceCreated(holder: SurfaceHolder) {
         Log.d("MainActivity", "Surface created")
+        // Surface 已经准备好。如果权限已授予，则启动预览。
         if (hasPermissions()) {
             viewModel.startPreview()
         }
     }
 
     override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
-        // MODIFIED: Directly call the method on the OpenGlView instance
-        binding.openGlView.setPreviewResolution(width, height)
+        // MODIFIED: 将此方法留空。
+        // OpenGlView 组件会自行处理尺寸变化，我们不需要从外部调用任何方法。
     }
 
     override fun surfaceDestroyed(holder: SurfaceHolder) {
         Log.d("MainActivity", "Surface destroyed")
+        // Surface 正在被销毁。停止预览以释放相机资源。
         viewModel.stopPreview()
     }
 
-    // --- End of SurfaceHolder.Callback Implementation ---
+    // --- 结束 SurfaceHolder.Callback 实现 ---
 
     private fun hasPermissions(): Boolean {
         return ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED &&
@@ -108,9 +116,8 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
 
         if (permissionsToRequest.isNotEmpty()) {
             permissionLauncher.launch(permissionsToRequest.toTypedArray())
-        } else {
-            // The preview process will be initiated by the surfaceCreated callback.
         }
+        // 不需要 else 块，因为预览的启动逻辑在 surfaceCreated 中。
     }
 
     private fun setupStatusBar() {

@@ -17,42 +17,67 @@ class SettingsFragment : PreferenceFragmentCompat() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.settings_preferences, rootKey)
         settingsRepository = SettingsRepository(requireContext())
-        bindStreamUrlPreference()
+        // 【修改】分别绑定两个输入框
+        bindRtmpUrlPreference()
+        bindStreamKeyPreference()
     }
 
     override fun onDisplayPreferenceDialog(preference: Preference) {
         if (preference is PasswordEditTextPreference) {
             val dialogFragment = PasswordEditTextPreferenceDialogFragment.newInstance(preference.key)
-
-            // MODIFIED: Removed the deprecated setTargetFragment call.
-            // dialogFragment.setTargetFragment(this, 0)
-
+            dialogFragment.setTargetFragment(this, 0)
             dialogFragment.show(parentFragmentManager, "androidx.preference.PreferenceFragment.DIALOG")
         } else {
             super.onDisplayPreferenceDialog(preference)
         }
     }
 
-    private fun bindStreamUrlPreference() {
-        val streamUrlPreference = findPreference<EditTextPreference>("stream_url") ?: return
+    // 【修改】处理服务器地址的逻辑
+    private fun bindRtmpUrlPreference() {
+        val rtmpUrlPreference = findPreference<EditTextPreference>("rtmp_url") ?: return
 
         lifecycleScope.launch {
-            streamUrlPreference.text = settingsRepository.streamUrlFlow.first()
+            rtmpUrlPreference.text = settingsRepository.rtmpUrlFlow.first()
         }
 
-        streamUrlPreference.setOnPreferenceChangeListener { _, newValue ->
+        rtmpUrlPreference.setOnPreferenceChangeListener { _, newValue ->
             lifecycleScope.launch {
-                settingsRepository.updateStreamUrl(newValue as String)
+                settingsRepository.updateRtmpUrl(newValue as String)
             }
             true
         }
 
-        streamUrlPreference.summaryProvider = Preference.SummaryProvider<EditTextPreference> { preference ->
+        rtmpUrlPreference.summaryProvider = Preference.SummaryProvider<EditTextPreference> { preference ->
             val text = preference.text
             if (text.isNullOrEmpty()) {
-                getString(R.string.settings_stream_url_summary_default)
+                getString(R.string.settings_url_summary_default)
             } else {
-                getString(R.string.settings_stream_url_summary_hidden)
+                text
+            }
+        }
+    }
+
+    // 【修改】处理推流密钥的逻辑
+    private fun bindStreamKeyPreference() {
+        val streamKeyPreference = findPreference<EditTextPreference>("stream_key") ?: return
+
+        lifecycleScope.launch {
+            streamKeyPreference.text = settingsRepository.streamKeyFlow.first()
+        }
+
+        streamKeyPreference.setOnPreferenceChangeListener { _, newValue ->
+            lifecycleScope.launch {
+                settingsRepository.updateStreamKey(newValue as String)
+            }
+            true
+        }
+
+        streamKeyPreference.summaryProvider = Preference.SummaryProvider<EditTextPreference> { preference ->
+            val text = preference.text
+            if (text.isNullOrEmpty()) {
+                getString(R.string.settings_stream_key_summary)
+            } else {
+                getString(R.string.settings_key_summary_hidden)
             }
         }
     }

@@ -5,11 +5,18 @@
         app:iconSpaceReserved="false"
         app:title="@string/settings_category_stream">
 
-        <!-- MODIFIED: Use the custom preference class -->
-        <github.oftx.livecore.ui.settings.PasswordEditTextPreference
-            app:key="stream_url"
+        <!-- MODIFIED: Use a standard EditTextPreference for the server URL -->
+        <androidx.preference.EditTextPreference
+            app:key="rtmp_url"
             app:title="@string/settings_stream_url_title"
-            app:summary="@string/settings_stream_url_summary_default"
+            app:summary="@string/settings_stream_url_summary"
+            app:iconSpaceReserved="false" />
+
+        <!-- MODIFIED: Use the custom preference class for the stream key -->
+        <github.oftx.livecore.ui.settings.PasswordEditTextPreference
+            app:key="stream_key"
+            app:title="@string/settings_stream_key_title"
+            app:summary="@string/settings_stream_key_summary"
             app:iconSpaceReserved="false" />
 
     </androidx.preference.PreferenceCategory>
