@@ -1,20 +1,67 @@
 <resources>
     <string name="app_name">LiveCore</string>
 
+    <!-- Main Screen -->
+    <string name="stream_button_start">Start Streaming</string>
+    <string name="stream_button_stop">Stop Streaming</string>
+    <string name="stream_button_connecting">正在连接...</string>
+    <string name="error_flash_unavailable">闪光灯不可用</string>
+    <!-- 【新增】主题切换提示 -->
+    <string name="theme_change_warning">主题设置将在直播结束后应用</string>
+
     <!-- Settings Screen -->
     <string name="settings_title">推流设置</string>
     <string name="settings_category_stream">推流设置</string>
+    <string name="settings_category_video">视频设置</string>
+    <string name="settings_category_audio">音频设置</string>
 
-    <!-- MODIFIED: New strings for separate URL and Key -->
+    <!-- RTMP URL -->
     <string name="settings_stream_url_title">服务器地址</string>
     <string name="settings_stream_url_summary">例如: rtmp://your-server/live</string>
+    <string name="settings_url_summary_default">未设置</string>
+
+    <!-- Stream Key -->
     <string name="settings_stream_key_title">推流密钥</string>
     <string name="settings_stream_key_summary">通常由直播平台提供</string>
     <string name="settings_key_summary_hidden">••••••••••••••••••••••</string>
-    <string name="settings_url_summary_default">未设置</string>
-
-    <!-- Dialog strings for password visibility toggle -->
     <string name="settings_dialog_show_password">显示</string>
     <string name="settings_dialog_hide_password">隐藏</string>
+
+    <!-- Video Resolution -->
+    <string name="settings_video_resolution_title">分辨率</string>
+    <string-array name="video_resolution_entries">
+        <item>1920x1080 (全高清)</item>
+        <item>1280x720 (高清)</item>
+        <item>854x480 (标清)</item>
+    </string-array>
+    <string-array name="video_resolution_values">
+        <item>1920x1080</item>
+        <item>1280x720</item>
+        <item>854x480</item>
+    </string-array>
+
+    <!-- Video Bitrate -->
+    <string name="settings_video_bitrate_title">视频码率</string>
+    <string-array name="video_bitrate_entries">
+        <item>4000 kbps (高)</item>
+        <item>2500 kbps (中)</item>
+        <item>1500 kbps (低)</item>
+    </string-array>
+    <string-array name="video_bitrate_values">
+        <item>4000000</item>
+        <item>2500000</item>
+        <item>1500000</item>
+    </string-array>
+
+    <!-- Audio Bitrate -->
+    <string name="settings_audio_bitrate_title">音频码率</string>
+    <string-array name="audio_bitrate_entries">
+        <item>192 kbps (高)</item>
+        <item>128 kbps (标准)</item>
+    </string-array>
+    <string-array name="audio_bitrate_values">
+        <item>192000</item>
+        <item>128000</item>
+    </string-array>
 
 </resources>

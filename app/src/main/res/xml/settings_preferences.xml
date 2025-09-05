@@ -5,18 +5,57 @@
         app:iconSpaceReserved="false"
         app:title="@string/settings_category_stream">
 
-        <!-- MODIFIED: Use a standard EditTextPreference for the server URL -->
+        <!-- 【修复】移除 app:summaryProvider，改由 Fragment 代码设置 -->
         <androidx.preference.EditTextPreference
             app:key="rtmp_url"
             app:title="@string/settings_stream_url_title"
             app:summary="@string/settings_stream_url_summary"
             app:iconSpaceReserved="false" />
 
-        <!-- MODIFIED: Use the custom preference class for the stream key -->
+        <!-- 【修复】移除 app:summaryProvider，改由 Fragment 代码设置 -->
         <github.oftx.livecore.ui.settings.PasswordEditTextPreference
             app:key="stream_key"
             app:title="@string/settings_stream_key_title"
             app:summary="@string/settings_stream_key_summary"
+            app:iconSpaceReserved="false" />
+
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/settings_category_video">
+
+        <ListPreference
+            app:key="video_resolution"
+            app:title="@string/settings_video_resolution_title"
+            app:entries="@array/video_resolution_entries"
+            app:entryValues="@array/video_resolution_values"
+            app:defaultValue="1280x720"
+            app:summary="%s"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="video_bitrate"
+            app:title="@string/settings_video_bitrate_title"
+            app:entries="@array/video_bitrate_entries"
+            app:entryValues="@array/video_bitrate_values"
+            app:defaultValue="2500000"
+            app:summary="%s"
+            app:iconSpaceReserved="false" />
+
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/settings_category_audio">
+
+        <ListPreference
+            app:key="audio_bitrate"
+            app:title="@string/settings_audio_bitrate_title"
+            app:entries="@array/audio_bitrate_entries"
+            app:entryValues="@array/audio_bitrate_values"
+            app:defaultValue="128000"
+            app:summary="%s"
             app:iconSpaceReserved="false" />
 
     </androidx.preference.PreferenceCategory>

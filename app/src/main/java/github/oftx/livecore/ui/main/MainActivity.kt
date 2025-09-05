@@ -20,17 +20,20 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.R as MaterialR
+import com.pedro.encoder.input.video.CameraHelper
+import com.pedro.library.rtmp.RtmpCamera2
 import github.oftx.livecore.R
 import github.oftx.livecore.databinding.ActivityMainBinding
 import github.oftx.livecore.streaming.abstraction.ConnectionState
 import github.oftx.livecore.ui.settings.SettingsActivity
 import kotlinx.coroutines.launch
 
-// 实现 SurfaceHolder.Callback 来正确管理预览的生命周期
 class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
 
     private lateinit var binding: ActivityMainBinding
     private val viewModel: MainViewModel by viewModels()
+    private var rtmpCamera2: RtmpCamera2? = null
+    private val tag = "MainActivity"
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -39,20 +42,19 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
             permissions[Manifest.permission.RECORD_AUDIO] != true) {
             Toast.makeText(this, "需要相机和麦克风权限", Toast.LENGTH_SHORT).show()
         } else {
-            // 权限已授予。预览将在 surfaceCreated 回调中自动启动。
-            viewModel.startPreview()
+            if (binding.openGlView.holder.surface.isValid) {
+                startPreview()
+            }
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        viewModel.setupStreamer(binding.openGlView)
-        // 注册回调以监听 Surface 的创建和销毁
+        rtmpCamera2 = RtmpCamera2(binding.openGlView, viewModel)
         binding.openGlView.holder.addCallback(this)
 
         setupStatusBar()
@@ -62,10 +64,16 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
         observeUiState()
     }
 
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        // 这个回调现在只在屏幕旋转时触发
+        stopPreview()
+        startPreview()
+        setupStatusBar()
+    }
+
     override fun onResume() {
         super.onResume()
-        // onResume 时不需要启动预览，由 surfaceCreated 负责。
-        // 只需检查权限是否在应用暂停期间被撤销。
         if (!hasPermissions()) {
             requestPermissions()
         }
@@ -73,51 +81,69 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
 
     override fun onPause() {
         super.onPause()
-        // 如果 Activity 正在关闭，则停止预览。
-        if (isFinishing) {
-            viewModel.stopPreview()
+        stopPreview()
+        if (rtmpCamera2?.isStreaming == true) {
+            rtmpCamera2?.stopStream()
         }
     }
 
-    // --- SurfaceHolder.Callback 实现 ---
+    override fun onDestroy() {
+        super.onDestroy()
+        binding.openGlView.holder.removeCallback(this)
+        if (rtmpCamera2?.isStreaming == true) rtmpCamera2?.stopStream()
+        if (rtmpCamera2?.isOnPreview == true) rtmpCamera2?.stopPreview()
+    }
+
+    private fun startPreview() {
+        if (rtmpCamera2?.isOnPreview == false && hasPermissions()) {
+            val facing = rtmpCamera2?.cameraFacing ?: CameraHelper.Facing.BACK
+            rtmpCamera2?.startPreview(facing, 1280, 720)
+        }
+    }
+
+    private fun stopPreview() {
+        if (rtmpCamera2?.isOnPreview == true) {
+            rtmpCamera2?.stopPreview()
+        }
+    }
+
+    private fun toggleStreaming() {
+        viewModel.onStreamingToggled(rtmpCamera2?.isStreaming == true)
+        if (rtmpCamera2?.isStreaming == true) {
+            rtmpCamera2?.stopStream()
+        } else {
+            lifecycleScope.launch {
+                val params = viewModel.getStreamingParameters() ?: return@launch
+                val (url, resolution, bitrates) = params
+                val (width, height) = resolution
+                val (videoBitrate, audioBitrate) = bitrates
+                val orientation = CameraHelper.getCameraOrientation(this@MainActivity)
+
+                rtmpCamera2?.prepareVideo(width, height, 30, videoBitrate, orientation)
+                rtmpCamera2?.prepareAudio(audioBitrate, 44100, true)
+                rtmpCamera2?.startStream(url)
+            }
+        }
+    }
 
     override fun surfaceCreated(holder: SurfaceHolder) {
-        Log.d("MainActivity", "Surface created")
-        // Surface 已经准备好。如果权限已授予，则启动预览。
-        if (hasPermissions()) {
-            viewModel.startPreview()
-        }
+        Log.d(tag, "Surface created")
+        startPreview()
     }
 
-    override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
-        // MODIFIED: 将此方法留空。
-        // OpenGlView 组件会自行处理尺寸变化，我们不需要从外部调用任何方法。
-    }
+    override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) { }
 
     override fun surfaceDestroyed(holder: SurfaceHolder) {
-        Log.d("MainActivity", "Surface destroyed")
-        // Surface 正在被销毁。停止预览以释放相机资源。
-        viewModel.stopPreview()
+        Log.d(tag, "Surface destroyed")
+        stopPreview()
     }
 
-    // --- 结束 SurfaceHolder.Callback 实现 ---
-
-    private fun hasPermissions(): Boolean {
-        return ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED &&
-                ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-    }
+    private fun hasPermissions(): Boolean = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED && ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
     private fun requestPermissions() {
-        val permissionsToRequest = mutableListOf<String>()
         if (!hasPermissions()) {
-            permissionsToRequest.add(Manifest.permission.CAMERA)
-            permissionsToRequest.add(Manifest.permission.RECORD_AUDIO)
+            permissionLauncher.launch(arrayOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO))
         }
-
-        if (permissionsToRequest.isNotEmpty()) {
-            permissionLauncher.launch(permissionsToRequest.toTypedArray())
-        }
-        // 不需要 else 块，因为预览的启动逻辑在 surfaceCreated 中。
     }
 
     private fun setupStatusBar() {
@@ -137,21 +163,28 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
     }
 
     private fun setupClickListeners() {
-        binding.buttonStreamControl.setOnClickListener {
-            viewModel.toggleStreaming()
-        }
+        binding.buttonStreamControl.setOnClickListener { toggleStreaming() }
         binding.buttonMic.setOnClickListener {
-            viewModel.toggleMicrophone()
+            val isMuted = rtmpCamera2?.isAudioMuted ?: true
+            if (isMuted) rtmpCamera2?.enableAudio() else rtmpCamera2?.disableAudio()
+            viewModel.onMicToggled(!isMuted)
         }
         binding.buttonFlash.setOnClickListener {
-            viewModel.toggleFlash()
+            try {
+                if (rtmpCamera2?.isLanternEnabled == true) rtmpCamera2?.disableLantern()
+                else rtmpCamera2?.enableLantern()
+                viewModel.onFlashToggled(rtmpCamera2?.isLanternEnabled == true)
+            } catch (e: Exception) {
+                Log.e(tag, "Failed to toggle flash", e)
+                viewModel.onFlashToggled(false)
+                Toast.makeText(this, R.string.error_flash_unavailable, Toast.LENGTH_SHORT).show()
+            }
         }
         binding.buttonSettings.setOnClickListener {
-            val intent = Intent(this, SettingsActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
         binding.groupCameraSelection.addOnButtonCheckedListener { _, _, _ ->
-            viewModel.switchCamera()
+            rtmpCamera2?.switchCamera()
         }
     }
 
@@ -160,6 +193,7 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
             viewModel.uiState.collect { state ->
                 updateStreamControlButton(state.connectionState)
                 updateCommonUi(state)
+                updateUiInteractivity(state.connectionState)
             }
         }
     }
@@ -172,24 +206,30 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
     }
 
     private fun updateStreamControlButton(state: ConnectionState) {
-        val isStreaming = state == ConnectionState.CONNECTED
-        val isConnecting = state == ConnectionState.CONNECTING
-
-        binding.buttonStreamControl.text = when {
-            isStreaming -> "Stop Streaming"
-            isConnecting -> "Connecting..."
-            else -> "Start Streaming"
+        binding.buttonStreamControl.isEnabled = state != ConnectionState.CONNECTING
+        when (state) {
+            ConnectionState.CONNECTED -> {
+                binding.buttonStreamControl.text = getString(R.string.stream_button_stop)
+                binding.buttonStreamControl.setIconResource(android.R.drawable.ic_media_pause)
+                binding.buttonStreamControl.setBackgroundColor(resolveAttributeColor(MaterialR.attr.colorError))
+            }
+            ConnectionState.CONNECTING -> {
+                binding.buttonStreamControl.text = getString(R.string.stream_button_connecting)
+                binding.buttonStreamControl.icon = null
+            }
+            else -> {
+                binding.buttonStreamControl.text = getString(R.string.stream_button_start)
+                binding.buttonStreamControl.setIconResource(android.R.drawable.ic_media_play)
+                binding.buttonStreamControl.setBackgroundColor(resolveAttributeColor(MaterialR.attr.colorPrimary))
+            }
         }
+    }
 
-        if (isStreaming) {
-            binding.buttonStreamControl.setIconResource(android.R.drawable.ic_media_pause)
-            binding.buttonStreamControl.setBackgroundColor(resolveAttributeColor(MaterialR.attr.colorError))
-        } else if (isConnecting) {
-            binding.buttonStreamControl.icon = null
-            binding.buttonStreamControl.setBackgroundColor(resolveAttributeColor(MaterialR.attr.colorSecondary))
-        } else {
-            binding.buttonStreamControl.setIconResource(android.R.drawable.ic_media_play)
-            binding.buttonStreamControl.setBackgroundColor(resolveAttributeColor(MaterialR.attr.colorPrimary))
+    private fun updateUiInteractivity(state: ConnectionState) {
+        val isInteractable = state != ConnectionState.CONNECTING
+        binding.buttonSettings.isEnabled = isInteractable
+        for (i in 0 until binding.groupCameraSelection.childCount) {
+            binding.groupCameraSelection.getChildAt(i).isEnabled = isInteractable
         }
     }
 
