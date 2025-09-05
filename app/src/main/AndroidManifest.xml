@@ -7,6 +7,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- 【新增】为 Android 14+ 添加更具体的前台服务权限 -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -34,15 +35,9 @@
             android:exported="false"
             android:theme="@style/Theme.LiveCore" />
 
-        <!--
-          【核心修改】
-          重新添加 uiMode 到 configChanges。
-          由于屏幕旋转也可能导致重建，我们保留 orientation 和 screenSize。
-        -->
         <activity
             android:name=".ui.main.MainActivity"
-            android:exported="true"
-            android:configChanges="orientation|screenSize|uiMode">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

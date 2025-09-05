@@ -71,17 +71,9 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
         observeUiState()
     }
 
-    /**
-     * 【核心修改】
-     * 重写 onConfigurationChanged 方法。
-     * 由于在 Manifest 中设置了 configChanges，当主题、屏幕方向等改变时，
-     * Activity 不会重建，而是会调用此方法。
-     */
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        // 手动更新状态栏图标颜色以适应新的主题（深色/浅色）
         setupStatusBar()
-        Log.d(tag, "Configuration changed. UI Mode: ${newConfig.uiMode}")
     }
 
     override fun onDestroy() {
@@ -131,7 +123,6 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
 
     private fun setupStatusBar() {
         WindowCompat.getInsetsController(window, window.decorView).apply {
-            // 这段逻辑现在会在 onCreate 和 onConfigurationChanged 时都被调用，确保主题正确
             val isNightMode = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
             isAppearanceLightStatusBars = !isNightMode
         }
