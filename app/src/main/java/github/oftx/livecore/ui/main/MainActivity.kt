@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.util.TypedValue
@@ -20,8 +21,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.R as MaterialR
-import com.pedro.encoder.input.video.CameraHelper
-import com.pedro.library.rtmp.RtmpCamera2
 import github.oftx.livecore.R
 import github.oftx.livecore.databinding.ActivityMainBinding
 import github.oftx.livecore.streaming.abstraction.ConnectionState
@@ -32,19 +31,28 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
 
     private lateinit var binding: ActivityMainBinding
     private val viewModel: MainViewModel by viewModels()
-    private var rtmpCamera2: RtmpCamera2? = null
     private val tag = "MainActivity"
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
-        if (permissions[Manifest.permission.CAMERA] != true ||
-            permissions[Manifest.permission.RECORD_AUDIO] != true) {
-            Toast.makeText(this, "需要相机和麦克风权限", Toast.LENGTH_SHORT).show()
+        val cameraGranted = permissions[Manifest.permission.CAMERA] == true
+        val audioGranted = permissions[Manifest.permission.RECORD_AUDIO] == true
+        val notificationsGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissions[Manifest.permission.POST_NOTIFICATIONS] == true
         } else {
-            if (binding.openGlView.holder.surface.isValid) {
-                startPreview()
-            }
+            true
+        }
+
+        if (!cameraGranted || !audioGranted) {
+            Toast.makeText(this, "需要相机和麦克风权限", Toast.LENGTH_SHORT).show()
+        }
+        if (!notificationsGranted) {
+            Toast.makeText(this, "需要通知权限以运行直播服务", Toast.LENGTH_SHORT).show()
+        }
+
+        if (cameraGranted && audioGranted && binding.openGlView.holder.surface.isValid) {
+            viewModel.attachView(binding.openGlView)
         }
     }
 
@@ -54,7 +62,6 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        rtmpCamera2 = RtmpCamera2(binding.openGlView, viewModel)
         binding.openGlView.holder.addCallback(this)
 
         setupStatusBar()
@@ -64,90 +71,67 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
         observeUiState()
     }
 
+    /**
+     * 【核心修改】
+     * 重写 onConfigurationChanged 方法。
+     * 由于在 Manifest 中设置了 configChanges，当主题、屏幕方向等改变时，
+     * Activity 不会重建，而是会调用此方法。
+     */
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        // 这个回调现在只在屏幕旋转时触发
-        stopPreview()
-        startPreview()
+        // 手动更新状态栏图标颜色以适应新的主题（深色/浅色）
         setupStatusBar()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        if (!hasPermissions()) {
-            requestPermissions()
-        }
-    }
-
-    override fun onPause() {
-        super.onPause()
-        stopPreview()
-        if (rtmpCamera2?.isStreaming == true) {
-            rtmpCamera2?.stopStream()
-        }
+        Log.d(tag, "Configuration changed. UI Mode: ${newConfig.uiMode}")
     }
 
     override fun onDestroy() {
         super.onDestroy()
         binding.openGlView.holder.removeCallback(this)
-        if (rtmpCamera2?.isStreaming == true) rtmpCamera2?.stopStream()
-        if (rtmpCamera2?.isOnPreview == true) rtmpCamera2?.stopPreview()
     }
 
-    private fun startPreview() {
-        if (rtmpCamera2?.isOnPreview == false && hasPermissions()) {
-            val facing = rtmpCamera2?.cameraFacing ?: CameraHelper.Facing.BACK
-            rtmpCamera2?.startPreview(facing, 1280, 720)
-        }
-    }
-
-    private fun stopPreview() {
-        if (rtmpCamera2?.isOnPreview == true) {
-            rtmpCamera2?.stopPreview()
-        }
-    }
-
-    private fun toggleStreaming() {
-        viewModel.onStreamingToggled(rtmpCamera2?.isStreaming == true)
-        if (rtmpCamera2?.isStreaming == true) {
-            rtmpCamera2?.stopStream()
+    private fun hasPermissions(): Boolean {
+        val cameraPermission = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+        val audioPermission = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        val notificationPermission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
         } else {
-            lifecycleScope.launch {
-                val params = viewModel.getStreamingParameters() ?: return@launch
-                val (url, resolution, bitrates) = params
-                val (width, height) = resolution
-                val (videoBitrate, audioBitrate) = bitrates
-                val orientation = CameraHelper.getCameraOrientation(this@MainActivity)
+            true
+        }
+        return cameraPermission && audioPermission && notificationPermission
+    }
 
-                rtmpCamera2?.prepareVideo(width, height, 30, videoBitrate, orientation)
-                rtmpCamera2?.prepareAudio(audioBitrate, 44100, true)
-                rtmpCamera2?.startStream(url)
-            }
+    private fun requestPermissions() {
+        val requiredPermissions = mutableListOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            requiredPermissions.add(Manifest.permission.POST_NOTIFICATIONS)
+        }
+
+        if (!hasPermissions()) {
+            permissionLauncher.launch(requiredPermissions.toTypedArray())
         }
     }
+
+    // --- SurfaceHolder.Callback 实现 ---
 
     override fun surfaceCreated(holder: SurfaceHolder) {
         Log.d(tag, "Surface created")
-        startPreview()
-    }
-
-    override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) { }
-
-    override fun surfaceDestroyed(holder: SurfaceHolder) {
-        Log.d(tag, "Surface destroyed")
-        stopPreview()
-    }
-
-    private fun hasPermissions(): Boolean = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED && ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-
-    private fun requestPermissions() {
-        if (!hasPermissions()) {
-            permissionLauncher.launch(arrayOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO))
+        if (hasPermissions()) {
+            viewModel.attachView(binding.openGlView)
         }
     }
 
+    override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) { /* 无操作 */ }
+
+    override fun surfaceDestroyed(holder: SurfaceHolder) {
+        Log.d(tag, "Surface destroyed")
+        viewModel.detachView()
+    }
+
+    // --- UI 设置与观察 ---
+
     private fun setupStatusBar() {
         WindowCompat.getInsetsController(window, window.decorView).apply {
+            // 这段逻辑现在会在 onCreate 和 onConfigurationChanged 时都被调用，确保主题正确
             val isNightMode = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
             isAppearanceLightStatusBars = !isNightMode
         }
@@ -163,28 +147,14 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
     }
 
     private fun setupClickListeners() {
-        binding.buttonStreamControl.setOnClickListener { toggleStreaming() }
-        binding.buttonMic.setOnClickListener {
-            val isMuted = rtmpCamera2?.isAudioMuted ?: true
-            if (isMuted) rtmpCamera2?.enableAudio() else rtmpCamera2?.disableAudio()
-            viewModel.onMicToggled(!isMuted)
-        }
-        binding.buttonFlash.setOnClickListener {
-            try {
-                if (rtmpCamera2?.isLanternEnabled == true) rtmpCamera2?.disableLantern()
-                else rtmpCamera2?.enableLantern()
-                viewModel.onFlashToggled(rtmpCamera2?.isLanternEnabled == true)
-            } catch (e: Exception) {
-                Log.e(tag, "Failed to toggle flash", e)
-                viewModel.onFlashToggled(false)
-                Toast.makeText(this, R.string.error_flash_unavailable, Toast.LENGTH_SHORT).show()
-            }
-        }
+        binding.buttonStreamControl.setOnClickListener { viewModel.toggleStreaming() }
+        binding.buttonMic.setOnClickListener { viewModel.toggleMic() }
+        binding.buttonFlash.setOnClickListener { viewModel.toggleFlash() }
         binding.buttonSettings.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
         binding.groupCameraSelection.addOnButtonCheckedListener { _, _, _ ->
-            rtmpCamera2?.switchCamera()
+            viewModel.switchCamera()
         }
     }
 
