@@ -35,3 +35,10 @@ google-services.json
 
 # macOS
 .DS_Store
+
+# build folder
+/build
+
+# Ignore Baseline Profile generated outputs for all build types
+app/build/outputs/baselineProfiles/
+app/*/baselineProfiles/
